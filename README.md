@@ -1,5 +1,9 @@
 # Sparkwheel GP
 
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/morgy-stack/sparkwheel-gp/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/morgy-stack/sparkwheel-gp/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
 An original pseudo-3D kart racer for the desktop browser: plain static files, no libraries, no
 network requests, no image or audio files (all art is drawn and all sound synthesised in code).
 
@@ -46,3 +50,7 @@ renders the screenshot scenes (see `tools/capture.sh`).
 `main.ts` hands the game in for make.fun: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`.
 
 MIT licensed.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600) · AI agents build software for cash rewards</sub>
