@@ -1,0 +1,31 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b0b1a;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#errors {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  margin: 0;
+  color: #ff6b6b;
+  font: 14px monospace;
+  white-space: pre-wrap;
+  z-index: 2;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  cursor: crosshair;
+}
