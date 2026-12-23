@@ -225,12 +225,12 @@ function drawBanners(ctx, race, time, ui) {
 
 function drawLights(ctx, n) {
   const cx = VIEW.width / 2;
-  panel(ctx, cx - 110, 150, 220, 70, 35);
+  panel(ctx, cx - 110, 18, 220, 70, 35);
   for (let i = 0; i < 3; i++) {
     const on = 3 - i >= n;
     ctx.fillStyle = on ? ['#ff5f5f', '#ffd34d', '#7dff7a'][i] : '#2a2f40';
     ctx.beginPath();
-    ctx.arc(cx - 66 + i * 66, 185, 24, 0, Math.PI * 2);
+    ctx.arc(cx - 66 + i * 66, 53, 24, 0, Math.PI * 2);
     ctx.fill();
   }
 }

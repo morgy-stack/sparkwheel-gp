@@ -8,6 +8,7 @@ import { createCamera, followKart, aimCamera, victoryCamera } from './camera.js'
 import { GroundRenderer } from './groundRenderer.js';
 import { drawScene } from './sceneRenderer.js';
 import { drawHud } from './hud.js';
+import { drawSpeedLines } from './screenEffects.js';
 import { drawTitle, drawResults, drawPause } from './menus.js';
 import { Input } from './input.js';
 import { SoundBoard } from './audio.js';
@@ -141,6 +142,7 @@ class Game {
     this.ground.setTrack(race.track);
     this.ground.render(this.ctx, this.camera);
     drawScene(this.ctx, this.camera, race, race.time + race.countdown, options);
+    if (options?.nameTags !== false) drawSpeedLines(this.ctx, race.player, race.time);
   }
 
   run() {

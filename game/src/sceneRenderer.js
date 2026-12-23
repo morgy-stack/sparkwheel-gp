@@ -22,7 +22,7 @@ export function drawScene(ctx, cam, race, time, options = {}) {
   for (const d of track.decor) {
     const p = project(cam, d.x, d.y, 0);
     // Scenery closer than the kart itself would fill the frame as a smear: leave it out.
-    if (!onScreen(p, 300) || p.depth < 90) continue;
+    if (!onScreen(p, 300) || p.depth < 150 || d.height * p.scale > 520) continue;
     items.push({ depth: p.depth, draw: () => drawBillboard(ctx, decorSprite(d.kind), p, d.height) });
   }
 
@@ -271,21 +271,21 @@ function drawParticle(ctx, cam, p, pt) {
 // A drift spark is a short glowing streak along its flight, white-hot at the head, so the
 // mini-turbo colour reads as light rather than as confetti.
 function drawSparkStreak(ctx, cam, p, pt, r) {
-  const tail = project(cam, pt.x - pt.vx * 0.045, pt.y - pt.vy * 0.045, Math.max(0, pt.z - pt.vz * 0.045));
+  const tail = project(cam, pt.x - pt.vx * 0.09, pt.y - pt.vy * 0.09, Math.max(0, pt.z - pt.vz * 0.09));
   const tx = tail ? tail.x : p.x;
   const ty = tail ? tail.y : p.y + r * 3;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineCap = 'round';
   ctx.strokeStyle = pt.color;
-  ctx.lineWidth = r * 2.6;
+  ctx.lineWidth = Math.min(9, r * 1.3);
   ctx.globalAlpha *= 0.45;
   ctx.beginPath();
   ctx.moveTo(tx, ty);
   ctx.lineTo(p.x, p.y);
   ctx.stroke();
   ctx.globalAlpha = Math.min(1, ctx.globalAlpha / 0.45);
-  ctx.lineWidth = Math.max(1, r * 0.9);
+  ctx.lineWidth = Math.max(1, Math.min(3, r * 0.4));
   ctx.strokeStyle = '#ffffff';
   ctx.beginPath();
   ctx.moveTo((tx + p.x) / 2, (ty + p.y) / 2);

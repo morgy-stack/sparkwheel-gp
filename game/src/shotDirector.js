@@ -97,6 +97,9 @@ export function stageShot(name) {
     tansy.item = 'puck';
     race.items.use(tansy, race, []);
     quill.spinTime = 0.55;
+    // The player has just eaten a Turbo Pepper: boost flames and speed lines.
+    p.boostTime = 1.4;
+    p.boostColor = '#ff5a2a';
     run(race, 0.3);
     return { race, camera: { behind: 124, height: 56, pitch: 0.22 }, ui: { finalLapAt: race.time - 0.5 } };
   }
