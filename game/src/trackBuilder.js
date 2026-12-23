@@ -135,16 +135,19 @@ function strokePath(ctx, pts, closed, style, width, dash) {
   ctx.setLineDash([]);
 }
 
-function noisePattern(ctx, base, dark, light, rng, size) {
+// grain: how many specks per texel, and how strongly they show (asphalt wants fine, soft grain).
+const ASPHALT_GRAIN = { density: 0.45, alpha: 0.05, spread: 0.12, big: 1 };
+
+function noisePattern(ctx, base, dark, light, rng, size, grain = { density: 0.18, alpha: 0.25, spread: 0.35, big: 2 }) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d');
   g.fillStyle = base;
   g.fillRect(0, 0, size, size);
-  for (let i = 0; i < size * size * 0.18; i++) {
+  for (let i = 0; i < size * size * grain.density; i++) {
     g.fillStyle = rng() < 0.5 ? dark : light;
-    g.globalAlpha = 0.25 + rng() * 0.35;
-    g.fillRect(Math.floor(rng() * size), Math.floor(rng() * size), 1 + Math.floor(rng() * 2), 1 + Math.floor(rng() * 2));
+    g.globalAlpha = grain.alpha + rng() * grain.spread;
+    g.fillRect(Math.floor(rng() * size), Math.floor(rng() * size), 1 + Math.floor(rng() * grain.big), 1 + Math.floor(rng() * grain.big));
   }
   return ctx.createPattern(c, 'repeat');
 }
@@ -195,9 +198,9 @@ function paintGroundTexture(track, rng) {
   strokePath(ctx, track.center, true, 'rgba(0,0,0,0.18)', hw * 2 + 46);
   strokePath(ctx, track.center, true, th.curbA, hw * 2 + 20);
   strokePath(ctx, track.center, true, th.curbB, hw * 2 + 20, [26, 26]);
-  strokePath(ctx, track.center, true, noisePattern(ctx, th.road, th.roadDark, '#8a8f9c', rng, 96), hw * 2);
+  strokePath(ctx, track.center, true, noisePattern(ctx, th.road, th.roadDark, '#8a8f9c', rng, 96, ASPHALT_GRAIN), hw * 2);
   strokePath(ctx, track.center, true, 'rgba(255,255,255,0.12)', hw * 2 - 18);
-  strokePath(ctx, track.center, true, noisePattern(ctx, th.road, th.roadDark, '#8a8f9c', rng, 96), hw * 2 - 22);
+  strokePath(ctx, track.center, true, noisePattern(ctx, th.road, th.roadDark, '#8a8f9c', rng, 96, ASPHALT_GRAIN), hw * 2 - 22);
   strokePath(ctx, track.center, true, 'rgba(255,255,255,0.55)', 4, [46, 54]);
 
   // Skid marks on the racing line through the tightest bends.

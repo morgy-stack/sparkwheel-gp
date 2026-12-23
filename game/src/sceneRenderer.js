@@ -21,7 +21,8 @@ export function drawScene(ctx, cam, race, time, options = {}) {
 
   for (const d of track.decor) {
     const p = project(cam, d.x, d.y, 0);
-    if (!onScreen(p, 300)) continue;
+    // Scenery closer than the kart itself would fill the frame as a smear: leave it out.
+    if (!onScreen(p, 300) || p.depth < 90) continue;
     items.push({ depth: p.depth, draw: () => drawBillboard(ctx, decorSprite(d.kind), p, d.height) });
   }
 
@@ -49,7 +50,7 @@ export function drawScene(ctx, cam, race, time, options = {}) {
   for (const pt of race.particles.list) {
     const p = project(cam, pt.x, pt.y, pt.z);
     if (!onScreen(p, 20) || p.depth < 45) continue;
-    items.push({ depth: p.depth, draw: () => drawParticle(ctx, p, pt) });
+    items.push({ depth: p.depth, draw: () => drawParticle(ctx, cam, p, pt) });
   }
 
   for (const k of race.karts) {
@@ -252,19 +253,45 @@ function drawProjectile(ctx, p, pr, time) {
   }
 }
 
-function drawParticle(ctx, p, pt) {
+function drawParticle(ctx, cam, p, pt) {
   const a = Math.max(0, pt.life / pt.maxLife);
   const r = Math.min(14, Math.max(0.8, pt.size * p.scale * 0.5));
   ctx.globalAlpha = pt.kind === 'smoke' ? a * 0.7 : Math.min(1, a * 1.6);
   ctx.fillStyle = pt.color;
   if (pt.kind === 'spark') {
-    ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
+    drawSparkStreak(ctx, cam, p, pt, r);
   } else {
     ctx.beginPath();
     ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
+}
+
+// A drift spark is a short glowing streak along its flight, white-hot at the head, so the
+// mini-turbo colour reads as light rather than as confetti.
+function drawSparkStreak(ctx, cam, p, pt, r) {
+  const tail = project(cam, pt.x - pt.vx * 0.045, pt.y - pt.vy * 0.045, Math.max(0, pt.z - pt.vz * 0.045));
+  const tx = tail ? tail.x : p.x;
+  const ty = tail ? tail.y : p.y + r * 3;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = pt.color;
+  ctx.lineWidth = r * 2.6;
+  ctx.globalAlpha *= 0.45;
+  ctx.beginPath();
+  ctx.moveTo(tx, ty);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  ctx.globalAlpha = Math.min(1, ctx.globalAlpha / 0.45);
+  ctx.lineWidth = Math.max(1, r * 0.9);
+  ctx.strokeStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo((tx + p.x) / 2, (ty + p.y) / 2);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  ctx.restore();
 }
 
 function drawNameTag(ctx, head, k) {

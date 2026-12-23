@@ -32,7 +32,8 @@ export function drawHud(ctx, race, time, ui = {}) {
   const p = race.player;
   drawLapCounter(ctx, race, p);
   drawPosition(ctx, p, race.karts.length);
-  if (!ui.resultsShown) drawItemSlot(ctx, p, time);
+  // No item can be held before the start, so the slot stays hidden through the countdown.
+  if (!ui.resultsShown && race.phase !== 'countdown') drawItemSlot(ctx, p, time);
   if (!ui.resultsShown) drawStandings(ctx, race);
   if (!ui.resultsShown) drawMinimap(ctx, race);
   drawSpeedometer(ctx, p);

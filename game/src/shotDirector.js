@@ -147,10 +147,14 @@ export function stageShot(name) {
   race.brains.forEach((b) => (b.itemWait = 99));
   p.drifting = true;
   p.driftDir = dir;
-  p.driftCharge = 1.0;
+  p.driftCharge = 2.0;
   run(race, 0.55, driftingPlayer(dir));
   odette.item = 'goo';
   race.items.use(odette, race, []);
+  // Tansy fires a bolt puck up the road and Quill, just ahead, is already spinning from one.
+  tansy.item = 'puck';
+  race.items.use(tansy, race, []);
+  quill.spinTime = 0.5;
   run(race, 0.2, driftingPlayer(dir));
   return { race, camera: { behind: 116, height: 50, pitch: 0.2 }, ui: {} };
 }
